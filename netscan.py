@@ -1,5 +1,6 @@
-#!/usr/bin/python3
+#!/usr/bin/env python3
 
+import argparse
 import socket
 import re
 import time
@@ -12,12 +13,18 @@ RED = Fore.LIGHTRED_EX
 YLW = Fore.LIGHTYELLOW_EX
 RST = Fore.RESET
 
+parser = argparse.ArgumentParser(prog="netscan", description="NetworkScanner", epilog="(c)Ivaylo Vasilev")
+parser.add_argument("iprange", nargs="?", help="specify range of IP addresses [example: 192.168.1.1-255]")
+parser.add_argument("--version", action="version", version="%(prog)s 2.0-beta-0", help="show program version")
+args = parser.parse_args()
+
 
 def main():
     print(banner())
-    print("[*] Specify range of IP addresses [example: 192.168.1.1-255]")
-    print("=" * 60)
-    ip_range = input(">>> ")
+    if len(sys.argv) == 1:
+        parser.print_help()
+        sys.exit(1)
+    ip_range = args.iprange
     print("\n *  Scanning network ...\n")
     hosts = network_mapper(ip_range)
     network_devices = hosts_identifier(hosts)
@@ -40,7 +47,7 @@ def network_mapper(ip_range):
     network = base_network(ip_range)
     if network == False:
         print(f"{RED}[!] Could not set network{RST}")
-        sys.exit(1)
+        sys.exit(2)
     ip_addresses = ip_range.split(".")[-1]
     if "-" not in ip_addresses:
         print(f"{RED}[!] Specify a range of hosts{RST}")
@@ -88,8 +95,6 @@ def banner():
             *                        *
             *     NetworkScanner     *
             *                        *
-            * ---------------------- *
-            * (c)2025 Ivaylo Vasilev *
             **************************
             **************************
         """
