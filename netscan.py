@@ -15,7 +15,7 @@ RST = Fore.RESET
 
 parser = argparse.ArgumentParser(prog="netscan", description="NetworkScanner", epilog="(c)Ivaylo Vasilev")
 parser.add_argument("iprange", nargs="?", help="specify range of IP addresses [example: 192.168.1.1-255]")
-parser.add_argument("--version", action="version", version="%(prog)s 2.0-beta-0", help="show program version")
+parser.add_argument("--version", action="version", version="%(prog)s 2.0", help="show program version")
 args = parser.parse_args()
 
 
