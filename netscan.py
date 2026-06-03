@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
 
+##############################
+# NetworkScanner #
+# ============== #
+# Discover the IP address and hostname of the devices connected in the network
+# Copyright (c)2025 Ivaylo Vasilev. Released under the MIT License; see LICENSE for details.
+# Author: Ivaylo Vasilev
+##############################
+
 import argparse
 import socket
 import re
